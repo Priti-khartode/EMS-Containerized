@@ -1,0 +1,24 @@
+services:
+
+  mysql:
+    image: mysql:8
+    container_name: mysql-emp
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: employeedb
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+
+  app:
+    image: employee-app
+    container_name: employee-container
+    ports:
+      - "8080:8080"
+    depends_on:
+      - mysql
+    restart: always
+
+volumes:
+  mysql-data:
